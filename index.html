@@ -3,27 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEBGBX DATA APP</title>
+<title>SEBGBX DATA APP 💖</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { background: #0a0f1e; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-  .container { background: white; width: 100%; max-width: 400px; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  .logo { font-size: 36px; font-weight: 900; color: #0a2a8f; letter-spacing: 2px; }
-  .logo span { color: #00c853; }
-  .subtitle { font-size: 14px; color: #666; margin-top: 4px; letter-spacing: 3px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', Arial, sans-serif; }
+  body { background: #0d0a1a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow-x: hidden; position: relative; }
 
-  /* === 10 LED PANEL === */
-  .led-panel { background: #111; border-radius: 14px; padding: 12px 10px; margin: 16px 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  /* FLOATING SPARKLES */
+  .sparkle { position: fixed; font-size: 20px; animation: floatSpark 3s infinite ease-in-out; pointer-events: none; z-index: 0; }
+  @keyframes floatSpark { 0%,100%{ transform: translateY(0) scale(1); opacity:.4 } 50%{ transform: translateY(-18px) scale(1.4); opacity:1 } }
+  .s1{ top:10%; left:8%; animation-delay:0s } .s2{ top:15%; right:10%; animation-delay:.5s } .s3{ bottom:15%; left:12%; animation-delay:1s } .s4{ bottom:20%; right:8%; animation-delay:1.5s } .s5{ top:50%; left:3%; animation-delay:.8s } .s6{ top:55%; right:4%; animation-delay:1.2s }
+
+  .container { position:relative; z-index:1; background: #1a1230; width: 100%; max-width: 400px; border-radius: 28px; padding: 24px; text-align: center; border: 3px solid #ff6ec7; box-shadow: 0 0 25px #ff6ec7, 0 0 50px #a855f7, 0 0 80px #00e5ff; animation: cuteGlow 1.4s infinite alternate; overflow:hidden; }
+  @keyframes cuteGlow { from{ box-shadow:0 0 15px #ff6ec7, 0 0 30px #a855f7 } to{ box-shadow:0 0 30px #ff9de2, 0 0 60px #c084fc, 0 0 90px #00e5ff } }
+
+  /* BLINKING TOP BAR */
+  .top-blink { display:flex; justify-content:center; gap:8px; margin-bottom:10px; font-size:18px; }
+  .top-blink span{ animation: blinkPop 0.8s infinite alternate; display:inline-block }
+  .top-blink span:nth-child(2){ animation-delay:.2s } .top-blink span:nth-child(3){ animation-delay:.4s } .top-blink span:nth-child(4){ animation-delay:.6s } .top-blink span:nth-child(5){ animation-delay:.8s }
+  @keyframes blinkPop { from{ opacity:.2; transform:scale(.7) rotate(-10deg) } to{ opacity:1; transform:scale(1.3) rotate(10deg) } }
+
+  .badge { display: inline-block; background: linear-gradient(45deg,#ff6ec7,#a855f7); color: white; font-size: 11px; font-weight: 800; padding: 7px 14px; border-radius: 20px; box-shadow:0 0 15px #ff6ec7; animation: blinkSoft 1s infinite alternate; }
+  @keyframes blinkSoft { from{ opacity:.7 } to{ opacity:1; transform:scale(1.05) } }
+
+  .logo { font-size: 42px; font-weight: 900; color: #ff9de2; letter-spacing: 2px; text-shadow: 0 0 15px #ff6ec7, 0 0 30px #a855f7; animation: logoBounce 1.8s infinite; margin-top:10px }
+  .logo span { color: #00e5ff; text-shadow:0 0 15px #00e5ff }
+  @keyframes logoBounce { 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.06) } }
+  .subtitle { font-size: 13px; color: #c4b5fd; margin-top: 2px; letter-spacing: 5px; font-weight:700; animation: blinkSoft 1.2s infinite alternate; }
+
+  /* === 10 LED PANEL CUTE === */
+  .led-panel { background: #0d0a1a; border:2px solid #a855f7; border-radius: 18px; padding: 12px 10px; margin: 16px 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; box-shadow: inset 0 0 15px #a855f7; }
   .led-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .led { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
-  .led-label { font-size: 8px; color: #ccc; font-weight: 700; letter-spacing: 0.5px; }
+  .led { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 12px currentColor; border:2px solid #fff; }
+  .led-label { font-size: 8px; color: #fbcfe8; font-weight: 700; letter-spacing: 0.5px; }
 
-  /* 10 DIFFERENT LED + 10 DIFFERENT BLINK */
-  .led1 { background: #ff0000; color: #ff0000; animation: blink-fast 0.4s infinite; }
-  .led2 { background: #00ff00; color: #00ff00; animation: blink-slow 1.5s infinite; }
-  .led3 { background: #0080ff; color: #0080ff; animation: blink-pulse 2s infinite; }
-  .led4 { background: #ffff00; color: #ffff00; animation: blink-double 0.9s infinite; }
+  .led1 { background: #ff2d95; color: #ff2d95; animation: blink-fast 0.4s infinite; }
+  .led2 { background: #00ff88; color: #00ff88; animation: blink-slow 1.5s infinite; }
+  .led3 { background: #00bfff; color: #00bfff; animation: blink-pulse 2s infinite; }
+  .led4 { background: #ffea00; color: #ffea00; animation: blink-double 0.9s infinite; }
   .led5 { background: #ff00ff; color: #ff00ff; animation: blink-soft 2.5s infinite; }
   .led6 { background: #00ffff; color: #00ffff; animation: blink-strobe 0.2s infinite; }
   .led7 { background: #ff8000; color: #ff8000; animation: blink-heart 1.2s infinite; }
@@ -42,21 +59,26 @@
   @keyframes blink-steady { 0%,80%{opacity:1} 81%,100%{opacity:0.3} }
   @keyframes blink-sos { 0%,10%{opacity:1} 11%,20%{opacity:0} 21%,30%{opacity:1} 31%,50%{opacity:0} 51%,70%{opacity:1} 71%,100%{opacity:0} }
 
-  .desc { font-size: 13px; color: #333; margin: 14px 0 20px; line-height: 1.5; }
-  .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; margin-bottom: 12px; text-decoration: none; }
-  .btn-signup { background: #0a2a8f; color: white; }
-  .btn-login { background: white; color: #0a2a8f; border: 2px solid #0a2a8f; }
-  .btn-dash { background: #00c853; color: white; display: none; }
-  .small { font-size: 11px; color: #888; margin-top: 14px; line-height: 1.5; }
-  .badge { display: inline-block; background: #e8f5e9; color: #00c853; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
-  #status { font-size: 12px; margin-top: 10px; color: #666; }
+  .desc { font-size: 13px; color: #e9d5ff; margin: 14px 0 20px; line-height: 1.6; }
+  .desc b{ color:#ff9de2 }
+  .btn { display: block; width: 100%; padding: 16px; border-radius: 50px; font-size: 16px; font-weight: 800; cursor: pointer; border: none; margin-bottom: 12px; text-decoration: none; transition:.2s; }
+  .btn:active{ transform:scale(.96) }
+  .btn-signup { background: linear-gradient(45deg,#ff6ec7,#a855f7,#00e5ff); color: white; box-shadow:0 0 20px #ff6ec7; animation: cuteGlow 1.2s infinite alternate; }
+  .btn-login { background: #2a1a4a; color: #ff9de2; border: 2px solid #ff6ec7; box-shadow:0 0 12px #a855f7; animation: blinkSoft 1.4s infinite alternate; }
+  .btn-dash { background: linear-gradient(45deg,#00ff88,#00e5ff); color: #0d0a1a; display: none; box-shadow:0 0 20px #00ff88; animation: cuteGlow 1s infinite alternate; }
+  .small { font-size: 11px; color: #c4b5fd; margin-top: 14px; line-height: 1.6; }
+  #status { font-size: 12px; margin-top: 10px; color: #ff9de2; font-weight:700; animation: blinkSoft 1s infinite alternate; }
+  .hearts{ font-size:16px; animation: blinkPop 1s infinite alternate; letter-spacing:6px; margin-top:8px }
 </style>
 </head>
 <body>
+<div class="sparkle s1">✨</div><div class="sparkle s2">💖</div><div class="sparkle s3">⭐</div><div class="sparkle s4">✨</div><div class="sparkle s5">💜</div><div class="sparkle s6">🌸</div>
+
 <div class="container">
-  <div class="badge">● APP DATA - NO NETWORK SELECT</div>
-  <div class="logo">SEB<span>GBX</span></div>
-  <div class="subtitle">DATA APP</div>
+  <div class="top-blink"><span>💖</span><span>✨</span><span>🌸</span><span>✨</span><span>💖</span></div>
+  <div class="badge">● APP DATA - NO NETWORK SELECT ✨</div>
+  <div class="logo">SEB<span>GBX</span> 💖</div>
+  <div class="subtitle">✨ DATA APP ✨</div>
 
   <!-- 10 LED -->
   <div class="led-panel">
@@ -72,14 +94,15 @@
     <div class="led-box"><div class="led led10"></div><span class="led-label">ALERT</span></div>
   </div>
 
-  <p class="desc">Buy App Data, No MTN / Airtel / Glo select.<br>Tap <b>ON</b>, all apps work.<br>Tap <b>OFF</b>, all apps stop.</p>
+  <p class="desc">Buy App Data, No MTN / Airtel / Glo select.<br>Tap <b>ON</b> ✨, all apps work.<br>Tap <b>OFF</b> 💤, all apps stop.</p>
 
-  <a href="dashboard.html" id="dashBtn" class="btn btn-dash">GO TO MY DASHBOARD →</a>
-  <a href="signup.html" id="signupBtn" class="btn btn-signup">SIGN UP WITH BVN</a>
-  <a href="login.html" id="loginBtn" class="btn btn-login">LOGIN — Phone + PIN / Fingerprint</a>
+  <a href="dashboard.html" id="dashBtn" class="btn btn-dash">GO TO MY DASHBOARD → 💖</a>
+  <a href="signup.html" id="signupBtn" class="btn btn-signup">💖 SIGN UP WITH BVN ✨</a>
+  <a href="login.html" id="loginBtn" class="btn btn-login">🔐 LOGIN — Phone + PIN / Fingerprint</a>
 
   <p id="status"></p>
-  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>VPS FREE — VPS go sell for en self.</p>
+  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>VPS FREE — VPS go sell for en self. 💜</p>
+  <div class="hearts">💖 ✨ 💜 ✨ 💖</div>
 </div>
 
 <script>
@@ -96,14 +119,14 @@
         document.getElementById('dashBtn').style.display = 'block';
         document.getElementById('signupBtn').style.display = 'none';
         document.getElementById('loginBtn').style.display = 'none';
-        statusEl.textContent = "Welcome back, " + data.full_name + " 👋";
-        statusEl.style.color = "green";
+        statusEl.textContent = "Welcome back, " + data.full_name + " 💖";
+        statusEl.style.color = "#ff9de2";
         return;
       }
     }
-    statusEl.textContent = "SEBGBX Live • Join now";
+    statusEl.textContent = "SEBGBX Live • Join now ✨💖";
   }
   checkRealUser();
 </script>
 </body>
-      </html>
+                            </html>
