@@ -3,67 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEBGBX - SIGN UP</title>
+<title>SEBGBX - SIGN UP 💖</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  /* FULL BACKGROUND BLUE + RED BLINK */
-  body {
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh; padding: 20px;
-    animation: bg-blink 1.2s infinite;
-  }
-  @keyframes bg-blink {
-    0%, 49% { background: #0a2a8f; }
-    50%, 100% { background: #ff0000; }
-  }
-  .container { background: white; width: 100%; max-width: 400px; border-radius: 20px; padding: 28px 22px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-  .logo { font-size: 32px; font-weight: 900; color: #0a2a8f; text-align: center; letter-spacing: 2px; }
-  .logo span { color: #ff0000; }
-  .subtitle { font-size: 13px; color: #666; text-align: center; margin: 4px 0 18px; letter-spacing: 2px; }
-  label { font-size: 12px; font-weight: 700; color: #333; display: block; margin: 12px 0 5px; }
-  input { width: 100%; padding: 13px; border-radius: 10px; border: 2px solid #ddd; font-size: 15px; outline: none; }
-  input:focus { border-color: #0a2a8f; }
-  .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; border: none; margin-top: 20px; background: #0a2a8f; color: white; }
-  .btn:disabled { background: #999; }
-  .link { text-align: center; margin-top: 14px; font-size: 13px; }
-  .link a { color: #0a2a8f; font-weight: 700; text-decoration: none; }
-  .small { font-size: 11px; color: #888; text-align: center; margin-top: 14px; line-height: 1.5; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', Arial, sans-serif; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; background: #0d0a1a; position:relative; overflow-x:hidden; }
+  .sparkle { position: fixed; font-size: 20px; animation: floatSpark 3s infinite ease-in-out; pointer-events: none; z-index: 0; }
+  @keyframes floatSpark { 0%,100%{ transform: translateY(0) scale(1); opacity:.4 } 50%{ transform: translateY(-18px) scale(1.4); opacity:1 } }
+  .s1{ top:10%; left:8% } .s2{ top:15%; right:10%; animation-delay:.5s } .s3{ bottom:15%; left:12%; animation-delay:1s } .s4{ bottom:20%; right:8%; animation-delay:1.5s } .s5{ top:45%; left:4%; animation-delay:.8s } .s6{ top:50%; right:4%; animation-delay:1.2s }
+  .container { position:relative; z-index:1; background: #1a1230; width: 100%; max-width: 400px; border-radius: 28px; padding: 28px 22px; border: 3px solid #ff6ec7; box-shadow: 0 0 25px #ff6ec7, 0 0 50px #a855f7, 0 0 80px #00e5ff; animation: cuteGlow 1.4s infinite alternate; text-align:center }
+  @keyframes cuteGlow { from{ box-shadow:0 0 15px #ff6ec7, 0 0 30px #a855f7 } to{ box-shadow:0 0 30px #ff9de2, 0 0 60px #c084fc, 0 0 90px #00e5ff } }
+  .top-blink { display:flex; justify-content:center; gap:8px; margin-bottom:10px; font-size:18px; }
+  .top-blink span{ animation: blinkPop 0.8s infinite alternate; display:inline-block }
+  .top-blink span:nth-child(2){ animation-delay:.2s } .top-blink span:nth-child(3){ animation-delay:.4s } .top-blink span:nth-child(4){ animation-delay:.6s } .top-blink span:nth-child(5){ animation-delay:.8s }
+  @keyframes blinkPop { from{ opacity:.2; transform:scale(.7) rotate(-10deg) } to{ opacity:1; transform:scale(1.3) rotate(10deg) } }
+  @keyframes blinkSoft { from{ opacity:.7 } to{ opacity:1; transform:scale(1.03) } }
+  .logo { font-size: 36px; font-weight: 900; color: #ff9de2; text-align: center; letter-spacing: 2px; text-shadow: 0 0 15px #ff6ec7, 0 0 30px #a855f7; animation: logoBounce 1.8s infinite; }
+  .logo span { color: #00e5ff; text-shadow:0 0 15px #00e5ff }
+  @keyframes logoBounce { 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.05) } }
+  .subtitle { font-size: 13px; color: #c4b5fd; text-align: center; margin: 4px 0 18px; letter-spacing: 3px; font-weight:700; animation: blinkSoft 1.2s infinite alternate; }
+  label { font-size: 12px; font-weight: 700; color: #ff9de2; display: block; margin: 12px 0 5px; text-align:left; }
+  input { width: 100%; padding: 14px; border-radius: 14px; border: 2px solid #a855f7; font-size: 15px; outline: none; background:#0d0a1a; color:white; }
+  input:focus { border-color: #ff6ec7; box-shadow:0 0 15px #ff6ec7; }
+  input::placeholder{ color:#8b7fb8 }
+  .btn { display: block; width: 100%; padding: 16px; border-radius: 50px; font-size: 16px; font-weight: 800; cursor: pointer; border: none; margin-top: 20px; background: linear-gradient(45deg,#ff6ec7,#a855f7,#00e5ff); color: white; box-shadow:0 0 20px #ff6ec7; animation: cuteGlow 1.2s infinite alternate; }
+  .btn:disabled { opacity:.6 }
+  .link { text-align: center; margin-top: 14px; font-size: 13px; color:#c4b5fd }
+  .link a { color: #ff9de2; font-weight: 700; text-decoration: none; }
+  .small { font-size: 11px; color: #c4b5fd; text-align: center; margin-top: 14px; line-height: 1.6; }
   #msg { font-size: 13px; text-align: center; margin-top: 12px; font-weight: 700; }
   .eye-wrap { position: relative; }
   .eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; }
+  .hearts{ font-size:16px; animation: blinkPop 1s infinite alternate; letter-spacing:6px; margin-top:12px }
 </style>
 </head>
 <body>
+<div class="sparkle s1">✨</div><div class="sparkle s2">💖</div><div class="sparkle s3">⭐</div><div class="sparkle s4">🌸</div><div class="sparkle s5">💜</div><div class="sparkle s6">✨</div>
 <div class="container">
-  <div class="logo">SEB<span>GBX</span></div>
-  <div class="subtitle">SIGN UP WITH BVN</div>
+  <div class="top-blink"><span>💖</span><span>✨</span><span>🌸</span><span>✨</span><span>💖</span></div>
+  <div class="logo">SEB<span>GBX</span> 💖</div>
+  <div class="subtitle">✨ SIGN UP WITH BVN ✨</div>
 
-  <label>Full Name</label>
+  <label>Full Name 💖</label>
   <input id="fullName" type="text" placeholder="e.g. John Doe">
 
-  <label>Phone Number</label>
+  <label>Phone Number 📱</label>
   <input id="phone" type="tel" placeholder="08012345678" maxlength="11">
 
-  <label>Email (Optional)</label>
+  <label>Email (Optional) 💌</label>
   <input id="email" type="email" placeholder="you@gmail.com">
 
-  <label>BVN - 11 Digits</label>
+  <label>BVN - 11 Digits 🔐</label>
   <input id="bvn" type="tel" placeholder="22222222222" maxlength="11">
 
-  <label>Create 4-Digit PIN</label>
+  <label>Create 4-Digit PIN ✨</label>
   <div class="eye-wrap">
     <input id="pin" type="password" placeholder="••••" maxlength="4" inputmode="numeric">
     <span class="eye" onclick="togglePin()">👁️</span>
   </div>
 
-  <button id="signupBtn" class="btn" onclick="doSignup()">CREATE ACCOUNT →</button>
+  <button id="signupBtn" class="btn" onclick="doSignup()">CREATE ACCOUNT → 💖</button>
   <p id="msg"></p>
 
-  <div class="link">Already get account? <a href="login.html">LOGIN</a></div>
+  <div class="link">Already get account? <a href="login.html">LOGIN 💖</a></div>
   <div class="link"><a href="index.html">← Back to Home</a></div>
 
-  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>By signing up, you agree to SEBGBX terms.</p>
+  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>By signing up, you agree to SEBGBX terms. 💜</p>
+  <div class="hearts">💖 ✨ 💜 ✨ 💖</div>
 </div>
 
 <script>
@@ -76,7 +82,6 @@
     p.type = p.type === 'password' ? 'text' : 'password';
   }
 
-  // Simple hash - for real app we go use backend hash later, but this one save am safe for now
   function simpleHash(str) {
     let h = 0;
     for (let i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
@@ -92,41 +97,38 @@
     const bvn = document.getElementById('bvn').value.trim();
     const pin = document.getElementById('pin').value.trim();
 
-    if (!fullName) { msg.textContent = "❌ Enter your Full Name"; msg.style.color = "red"; return; }
-    if (phone.length !== 11) { msg.textContent = "❌ Phone must be 11 digits"; msg.style.color = "red"; return; }
-    if (bvn.length !== 11) { msg.textContent = "❌ BVN must be 11 digits"; msg.style.color = "red"; return; }
-    if (pin.length !== 4) { msg.textContent = "❌ PIN must be 4 digits"; msg.style.color = "red"; return; }
+    if (!fullName) { msg.textContent = "❌ Enter your Full Name"; msg.style.color = "#ff6ec7"; return; }
+    if (phone.length !== 11) { msg.textContent = "❌ Phone must be 11 digits"; msg.style.color = "#ff6ec7"; return; }
+    if (bvn.length !== 11) { msg.textContent = "❌ BVN must be 11 digits"; msg.style.color = "#ff6ec7"; return; }
+    if (pin.length !== 4) { msg.textContent = "❌ PIN must be 4 digits"; msg.style.color = "#ff6ec7"; return; }
 
     btn.disabled = true;
-    btn.textContent = "Creating account...";
-    msg.textContent = "Connecting to SEBGBX...";
-    msg.style.color = "#0a2a8f";
+    btn.textContent = "Creating account... ✨";
+    msg.textContent = "Connecting to SEBGBX... 💖";
+    msg.style.color = "#ff9de2";
 
     try {
-      // 1. Check if phone don exist
       const { data: existing } = await supabaseClient.from('users').select('id').eq('phone', phone).single();
       if (existing) {
         msg.textContent = "❌ This phone don already sign up. Go Login.";
-        msg.style.color = "red";
-        btn.disabled = false; btn.textContent = "CREATE ACCOUNT →";
+        msg.style.color = "#ff6ec7";
+        btn.disabled = false; btn.textContent = "CREATE ACCOUNT → 💖";
         return;
       }
 
-      // 2. Create user in REAL Supabase
       const { data: user, error } = await supabaseClient.from('users').insert([{
         full_name: fullName,
         phone: phone,
         email: email || null,
         bvn_hash: simpleHash(bvn),
         pin_hash: simpleHash(pin),
-        virtual_account_number: '9' + phone.slice(1), // Temporary - VTStack go replace am with real VA later
+        virtual_account_number: '9' + phone.slice(1),
         virtual_account_name: fullName.toUpperCase(),
         status: 'active'
       }]).select().single();
 
       if (error) throw error;
 
-      // 3. Create wallet for user
       await supabaseClient.from('wallets').insert([{
         user_id: user.id,
         balance_ngn: 0,
@@ -135,23 +137,22 @@
         remaining_data_gb: 0
       }]);
 
-      // 4. Save login for phone
       localStorage.setItem('sebgbx_phone', phone);
       localStorage.setItem('sebgbx_user_id', user.id);
       localStorage.setItem('sebgbx_name', fullName);
 
-      msg.textContent = "✅ Account created! Welcome " + fullName;
-      msg.style.color = "green";
+      msg.textContent = "✅ Account created! Welcome " + fullName + " 💖";
+      msg.style.color = "#00ff88";
 
       setTimeout(() => { window.location.href = 'login.html'; }, 1200);
 
     } catch (e) {
       console.log(e);
       msg.textContent = "❌ Error: " + (e.message || "Try again");
-      msg.style.color = "red";
-      btn.disabled = false; btn.textContent = "CREATE ACCOUNT →";
+      msg.style.color = "#ff6ec7";
+      btn.disabled = false; btn.textContent = "CREATE ACCOUNT → 💖";
     }
   }
 </script>
 </body>
-</html>
+   </html>
