@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEBGBX - SIGN UP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  /* FULL BACKGROUND BLUE + RED BLINK */
+  body {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 20px;
+    animation: bg-blink 1.2s infinite;
+  }
+  @keyframes bg-blink {
+    0%, 49% { background: #0a2a8f; }
+    50%, 100% { background: #ff0000; }
+  }
+  .container { background: white; width: 100%; max-width: 400px; border-radius: 20px; padding: 28px 22px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+  .logo { font-size: 32px; font-weight: 900; color: #0a2a8f; text-align: center; letter-spacing: 2px; }
+  .logo span { color: #ff0000; }
+  .subtitle { font-size: 13px; color: #666; text-align: center; margin: 4px 0 18px; letter-spacing: 2px; }
+  label { font-size: 12px; font-weight: 700; color: #333; display: block; margin: 12px 0 5px; }
+  input { width: 100%; padding: 13px; border-radius: 10px; border: 2px solid #ddd; font-size: 15px; outline: none; }
+  input:focus { border-color: #0a2a8f; }
+  .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; border: none; margin-top: 20px; background: #0a2a8f; color: white; }
+  .btn:disabled { background: #999; }
+  .link { text-align: center; margin-top: 14px; font-size: 13px; }
+  .link a { color: #0a2a8f; font-weight: 700; text-decoration: none; }
+  .small { font-size: 11px; color: #888; text-align: center; margin-top: 14px; line-height: 1.5; }
+  #msg { font-size: 13px; text-align: center; margin-top: 12px; font-weight: 700; }
+  .eye-wrap { position: relative; }
+  .eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">SEB<span>GBX</span></div>
+  <div class="subtitle">SIGN UP WITH BVN</div>
+
+  <label>Full Name</label>
+  <input id="fullName" type="text" placeholder="e.g. John Doe">
+
+  <label>Phone Number</label>
+  <input id="phone" type="tel" placeholder="08012345678" maxlength="11">
+
+  <label>Email (Optional)</label>
+  <input id="email" type="email" placeholder="you@gmail.com">
+
+  <label>BVN - 11 Digits</label>
+  <input id="bvn" type="tel" placeholder="22222222222" maxlength="11">
+
+  <label>Create 4-Digit PIN</label>
+  <div class="eye-wrap">
+    <input id="pin" type="password" placeholder="••••" maxlength="4" inputmode="numeric">
+    <span class="eye" onclick="togglePin()">👁️</span>
+  </div>
+
+  <button id="signupBtn" class="btn" onclick="doSignup()">CREATE ACCOUNT →</button>
+  <p id="msg"></p>
+
+  <div class="link">Already get account? <a href="login.html">LOGIN</a></div>
+  <div class="link"><a href="index.html">← Back to Home</a></div>
+
+  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>By signing up, you agree to SEBGBX terms.</p>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://wrppacsxotxnskfubfbm.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_UPw-XOhCxOwAxJcRbC-eag_BfKbD3Qc";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function togglePin() {
+    const p = document.getElementById('pin');
+    p.type = p.type === 'password' ? 'text' : 'password';
+  }
+
+  // Simple hash - for real app we go use backend hash later, but this one save am safe for now
+  function simpleHash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
+    return 'hash_' + h.toString(16) + '_' + str.length;
+  }
+
+  async function doSignup() {
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('signupBtn');
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const bvn = document.getElementById('bvn').value.trim();
+    const pin = document.getElementById('pin').value.trim();
+
+    if (!fullName) { msg.textContent = "❌ Enter your Full Name"; msg.style.color = "red"; return; }
+    if (phone.length !== 11) { msg.textContent = "❌ Phone must be 11 digits"; msg.style.color = "red"; return; }
+    if (bvn.length !== 11) { msg.textContent = "❌ BVN must be 11 digits"; msg.style.color = "red"; return; }
+    if (pin.length !== 4) { msg.textContent = "❌ PIN must be 4 digits"; msg.style.color = "red"; return; }
+
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+    msg.textContent = "Connecting to SEBGBX...";
+    msg.style.color = "#0a2a8f";
+
+    try {
+      // 1. Check if phone don exist
+      const { data: existing } = await supabaseClient.from('users').select('id').eq('phone', phone).single();
+      if (existing) {
+        msg.textContent = "❌ This phone don already sign up. Go Login.";
+        msg.style.color = "red";
+        btn.disabled = false; btn.textContent = "CREATE ACCOUNT →";
+        return;
+      }
+
+      // 2. Create user in REAL Supabase
+      const { data: user, error } = await supabaseClient.from('users').insert([{
+        full_name: fullName,
+        phone: phone,
+        email: email || null,
+        bvn_hash: simpleHash(bvn),
+        pin_hash: simpleHash(pin),
+        virtual_account_number: '9' + phone.slice(1), // Temporary - VTStack go replace am with real VA later
+        virtual_account_name: fullName.toUpperCase(),
+        status: 'active'
+      }]).select().single();
+
+      if (error) throw error;
+
+      // 3. Create wallet for user
+      await supabaseClient.from('wallets').insert([{
+        user_id: user.id,
+        balance_ngn: 0,
+        total_data_gb: 0,
+        used_data_gb: 0,
+        remaining_data_gb: 0
+      }]);
+
+      // 4. Save login for phone
+      localStorage.setItem('sebgbx_phone', phone);
+      localStorage.setItem('sebgbx_user_id', user.id);
+      localStorage.setItem('sebgbx_name', fullName);
+
+      msg.textContent = "✅ Account created! Welcome " + fullName;
+      msg.style.color = "green";
+
+      setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+
+    } catch (e) {
+      console.log(e);
+      msg.textContent = "❌ Error: " + (e.message || "Try again");
+      msg.style.color = "red";
+      btn.disabled = false; btn.textContent = "CREATE ACCOUNT →";
+    }
+  }
+</script>
+</body>
+</html>
