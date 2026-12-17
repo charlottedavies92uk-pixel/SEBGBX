@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEBGBX DATA APP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #0a0f1e; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+  .container { background: white; width: 100%; max-width: 400px; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .logo { font-size: 36px; font-weight: 900; color: #0a2a8f; letter-spacing: 2px; }
+  .logo span { color: #00c853; }
+  .subtitle { font-size: 14px; color: #666; margin-top: 4px; letter-spacing: 3px; }
+
+  /* === 10 LED PANEL === */
+  .led-panel { background: #111; border-radius: 14px; padding: 12px 10px; margin: 16px 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .led-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .led { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+  .led-label { font-size: 8px; color: #ccc; font-weight: 700; letter-spacing: 0.5px; }
+
+  /* 10 DIFFERENT LED + 10 DIFFERENT BLINK */
+  .led1 { background: #ff0000; color: #ff0000; animation: blink-fast 0.4s infinite; }
+  .led2 { background: #00ff00; color: #00ff00; animation: blink-slow 1.5s infinite; }
+  .led3 { background: #0080ff; color: #0080ff; animation: blink-pulse 2s infinite; }
+  .led4 { background: #ffff00; color: #ffff00; animation: blink-double 0.9s infinite; }
+  .led5 { background: #ff00ff; color: #ff00ff; animation: blink-soft 2.5s infinite; }
+  .led6 { background: #00ffff; color: #00ffff; animation: blink-strobe 0.2s infinite; }
+  .led7 { background: #ff8000; color: #ff8000; animation: blink-heart 1.2s infinite; }
+  .led8 { background: #ffffff; color: #ffffff; animation: blink-wave 3s infinite; }
+  .led9 { background: #00ff88; color: #00ff88; animation: blink-steady 0.7s infinite; }
+  .led10 { background: #ffcc00; color: #ffcc00; animation: blink-sos 2.8s infinite; }
+
+  @keyframes blink-fast { 0%,49%{opacity:1} 50%,100%{opacity:0.1} }
+  @keyframes blink-slow { 0%,70%{opacity:1} 71%,100%{opacity:0.2} }
+  @keyframes blink-pulse { 0%{opacity:0.2; transform:scale(0.8)} 50%{opacity:1; transform:scale(1.3)} 100%{opacity:0.2; transform:scale(0.8)} }
+  @keyframes blink-double { 0%,20%{opacity:1} 21%,40%{opacity:0} 41%,60%{opacity:1} 61%,100%{opacity:0} }
+  @keyframes blink-soft { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  @keyframes blink-strobe { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  @keyframes blink-heart { 0%,100%{opacity:1; transform:scale(1)} 25%{opacity:0.4; transform:scale(1.4)} 50%{opacity:1} 75%{opacity:0.4} }
+  @keyframes blink-wave { 0%{opacity:0.1} 25%{opacity:0.5} 50%{opacity:1} 75%{opacity:0.5} 100%{opacity:0.1} }
+  @keyframes blink-steady { 0%,80%{opacity:1} 81%,100%{opacity:0.3} }
+  @keyframes blink-sos { 0%,10%{opacity:1} 11%,20%{opacity:0} 21%,30%{opacity:1} 31%,50%{opacity:0} 51%,70%{opacity:1} 71%,100%{opacity:0} }
+
+  .desc { font-size: 13px; color: #333; margin: 14px 0 20px; line-height: 1.5; }
+  .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; margin-bottom: 12px; text-decoration: none; }
+  .btn-signup { background: #0a2a8f; color: white; }
+  .btn-login { background: white; color: #0a2a8f; border: 2px solid #0a2a8f; }
+  .btn-dash { background: #00c853; color: white; display: none; }
+  .small { font-size: 11px; color: #888; margin-top: 14px; line-height: 1.5; }
+  .badge { display: inline-block; background: #e8f5e9; color: #00c853; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+  #status { font-size: 12px; margin-top: 10px; color: #666; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">● APP DATA - NO NETWORK SELECT</div>
+  <div class="logo">SEB<span>GBX</span></div>
+  <div class="subtitle">DATA APP</div>
+
+  <!-- 10 LED -->
+  <div class="led-panel">
+    <div class="led-box"><div class="led led1"></div><span class="led-label">POWER</span></div>
+    <div class="led-box"><div class="led led2"></div><span class="led-label">DATA</span></div>
+    <div class="led-box"><div class="led led3"></div><span class="led-label">VPS</span></div>
+    <div class="led-box"><div class="led led4"></div><span class="led-label">SUPABASE</span></div>
+    <div class="led-box"><div class="led led5"></div><span class="led-label">VTSTACK</span></div>
+    <div class="led-box"><div class="led led6"></div><span class="led-label">WALLET</span></div>
+    <div class="led-box"><div class="led led7"></div><span class="led-label">SIGNAL</span></div>
+    <div class="led-box"><div class="led led8"></div><span class="led-label">APP ON</span></div>
+    <div class="led-box"><div class="led led9"></div><span class="led-label">600GB</span></div>
+    <div class="led-box"><div class="led led10"></div><span class="led-label">ALERT</span></div>
+  </div>
+
+  <p class="desc">Buy App Data, No MTN / Airtel / Glo select.<br>Tap <b>ON</b>, all apps work.<br>Tap <b>OFF</b>, all apps stop.</p>
+
+  <a href="dashboard.html" id="dashBtn" class="btn btn-dash">GO TO MY DASHBOARD →</a>
+  <a href="signup.html" id="signupBtn" class="btn btn-signup">SIGN UP WITH BVN</a>
+  <a href="login.html" id="loginBtn" class="btn btn-login">LOGIN — Phone + PIN / Fingerprint</a>
+
+  <p id="status"></p>
+  <p class="small">Your BVN is safe, VTStack use am to create your Virtual Account only.<br>VPS FREE — VPS go sell for en self.</p>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://wrppacsxotxnskfubfbm.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_UPw-XOhCxOwAxJcRbC-eag_BfKbD3Qc";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  async function checkRealUser() {
+    const statusEl = document.getElementById('status');
+    const savedPhone = localStorage.getItem('sebgbx_phone');
+    const savedUserId = localStorage.getItem('sebgbx_user_id');
+    if (savedPhone && savedUserId) {
+      const { data, error } = await supabaseClient.from('users').select('full_name').eq('id', savedUserId).single();
+      if (data && !error) {
+        document.getElementById('dashBtn').style.display = 'block';
+        document.getElementById('signupBtn').style.display = 'none';
+        document.getElementById('loginBtn').style.display = 'none';
+        statusEl.textContent = "Welcome back, " + data.full_name + " 👋";
+        statusEl.style.color = "green";
+        return;
+      }
+    }
+    statusEl.textContent = "SEBGBX Live • Join now";
+  }
+  checkRealUser();
+</script>
+</body>
+      </html>
