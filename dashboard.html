@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEBGBX - DASHBOARD</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body {
+    min-height: 100vh; padding: 16px;
+    animation: bg-blink 1.2s infinite;
+    display: flex; justify-content: center;
+  }
+  @keyframes bg-blink {
+    0%, 49% { background: #0a2a8f; }
+    50%, 100% { background: #ff0000; }
+  }
+  .wrap { width: 100%; max-width: 420px; }
+  .top { background: white; border-radius: 18px; padding: 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .logo { font-size: 28px; font-weight: 900; color: #0a2a8f; }
+  .logo span { color: #ff0000; }
+  .name { font-size: 15px; font-weight: 700; margin-top: 6px; }
+  .phone { font-size: 12px; color: #666; }
+
+  /* === 10 LED PANEL === */
+  .led-panel { background: #111; border-radius: 14px; padding: 12px 10px; margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .led-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .led { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+  .led-label { font-size: 8px; color: #ccc; font-weight: 700; }
+
+  .led1 { background: #ff0000; color: #ff0000; animation: blink-fast 0.4s infinite; }
+  .led2 { background: #00ff00; color: #00ff00; animation: blink-slow 1.5s infinite; }
+  .led3 { background: #0080ff; color: #0080ff; animation: blink-pulse 2s infinite; }
+  .led4 { background: #ffff00; color: #ffff00; animation: blink-double 0.9s infinite; }
+  .led5 { background: #ff00ff; color: #ff00ff; animation: blink-soft 2.5s infinite; }
+  .led6 { background: #00ffff; color: #00ffff; animation: blink-strobe 0.2s infinite; }
+  .led7 { background: #ff8000; color: #ff8000; animation: blink-heart 1.2s infinite; }
+  .led8 { background: #ffffff; color: #ffffff; animation: blink-wave 3s infinite; }
+  .led9 { background: #00ff88; color: #00ff88; animation: blink-steady 0.7s infinite; }
+  .led10 { background: #ffcc00; color: #ffcc00; animation: blink-sos 2.8s infinite; }
+
+  @keyframes blink-fast { 0%,49%{opacity:1} 50%,100%{opacity:0.1} }
+  @keyframes blink-slow { 0%,70%{opacity:1} 71%,100%{opacity:0.2} }
+  @keyframes blink-pulse { 0%{opacity:0.2; transform:scale(0.8)} 50%{opacity:1; transform:scale(1.3)} 100%{opacity:0.2; transform:scale(0.8)} }
+  @keyframes blink-double { 0%,20%{opacity:1} 21%,40%{opacity:0} 41%,60%{opacity:1} 61%,100%{opacity:0} }
+  @keyframes blink-soft { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  @keyframes blink-strobe { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  @keyframes blink-heart { 0%,100%{opacity:1; transform:scale(1)} 25%{opacity:0.4; transform:scale(1.4)} 50%{opacity:1} 75%{opacity:0.4} }
+  @keyframes blink-wave { 0%{opacity:0.1} 25%{opacity:0.5} 50%{opacity:1} 75%{opacity:0.5} 100%{opacity:0.1} }
+  @keyframes blink-steady { 0%,80%{opacity:1} 81%,100%{opacity:0.3} }
+  @keyframes blink-sos { 0%,10%{opacity:1} 11%,20%{opacity:0} 21%,30%{opacity:1} 31%,50%{opacity:0} 51%,70%{opacity:1} 71%,100%{opacity:0} }
+
+  .wallet { background: #0a2a8f; color: white; border-radius: 14px; padding: 16px; margin-top: 14px; text-align: left; }
+  .wallet small { opacity: 0.8; font-size: 11px; }
+  .wallet b { font-size: 24px; display: block; margin: 4px 0; }
+  .va-box { background: #f2f5ff; border-radius: 12px; padding: 12px; margin-top: 12px; text-align: left; font-size: 13px; line-height: 1.6; }
+  .va-box b { color: #0a2a8f; }
+  .switch-card { background: white; border-radius: 18px; padding: 18px; margin-top: 14px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .switch-card h3 { font-size: 16px; }
+  .switch-card p { font-size: 12px; color: #666; margin: 6px 0 14px; }
+  .switch { width: 110px; height: 56px; border-radius: 30px; background: #ddd; position: relative; margin: 0 auto; cursor: pointer; transition: 0.3s; border: none; }
+  .switch.on { background: #00c853; }
+  .knob { width: 48px; height: 48px; background: white; border-radius: 50%; position: absolute; top: 4px; left: 4px; transition: 0.3s; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
+  .switch.on .knob { left: 58px; }
+  .status-text { font-weight: 800; margin-top: 10px; font-size: 14px; }
+  .plans { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .plan { background: white; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  .plan b { font-size: 15px; }
+  .plan small { color: #666; font-size: 11px; display: block; }
+  .plan-price { text-align: right; }
+  .plan-price b { color: #0a2a8f; }
+  .buy-btn { background: #0a2a8f; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-top: 6px; cursor: pointer; }
+  .logout { display: block; text-align: center; margin: 16px 0 10px; color: white; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; }
+  #msg { text-align: center; font-size: 13px; font-weight: 700; margin-top: 10px; color: white; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">SEB<span>GBX</span></div>
+    <div class="name" id="userName">Loading...</div>
+    <div class="phone" id="userPhone"></div>
+
+    <!-- 10 LED -->
+    <div class="led-panel">
+      <div class="led-box"><div class="led led1"></div><span class="led-label">POWER</span></div>
+      <div class="led-box"><div class="led led2"></div><span class="led-label">DATA</span></div>
+      <div class="led-box"><div class="led led3"></div><span class="led-label">VPS</span></div>
+      <div class="led-box"><div class="led led4"></div><span class="led-label">SUPABASE</span></div>
+      <div class="led-box"><div class="led led5"></div><span class="led-label">VTSTACK</span></div>
+      <div class="led-box"><div class="led led6"></div><span class="led-label">WALLET</span></div>
+      <div class="led-box"><div class="led led7"></div><span class="led-label">SIGNAL</span></div>
+      <div class="led-box"><div class="led led8"></div><span class="led-label">APP ON</span></div>
+      <div class="led-box"><div class="led led9"></div><span class="led-label">600GB</span></div>
+      <div class="led-box"><div class="led led10"></div><span class="led-label">ALERT</span></div>
+    </div>
+
+    <div class="wallet">
+      <small>WALLET BALANCE</small>
+      <b id="walletBal">₦0.00</b>
+      <small>DATA REMAINING</small>
+      <b id="dataRem" style="font-size:18px;">0 GB / 0 GB</b>
+    </div>
+    <div class="va-box">
+      <b>YOUR VIRTUAL ACCOUNT</b><br>
+      Bank: <span id="vaBank">VTStack</span><br>
+      Number: <b id="vaNumber">Loading...</b><br>
+      Name: <span id="vaName"></span><br>
+      <small>Fund this account to buy data. Money go hold till VPS confirm.</small>
+    </div>
+  </div>
+
+  <div class="switch-card">
+    <h3>APP DATA SWITCH</h3>
+    <p>Tap ON — all apps work. Tap OFF — all apps stop.</p>
+    <button id="dataSwitch" class="switch" onclick="toggleData()">
+      <div class="knob" id="knob">OFF</div>
+    </button>
+    <div class="status-text" id="switchStatus">🔴 DATA OFF — All Apps Stopped</div>
+  </div>
+
+  <div class="plans" id="plansList">
+    <p style="color:white; text-align:center; font-size:13px;">Loading plans from Supabase...</p>
+  </div>
+
+  <p id="msg"></p>
+  <span class="logout" onclick="logout()">LOGOUT</span>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://wrppacsxotxnskfubfbm.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_UPw-XOhCxOwAxJcRbC-eag_BfKbD3Qc";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let currentUserId = localStorage.getItem('sebgbx_user_id');
+  let isOn = false;
+  if (!currentUserId) { window.location.href = 'login.html'; }
+  async function loadDashboard() {
+    const { data: user } = await supabaseClient.from('users').select('*').eq('id', currentUserId).single();
+    if (!user) { window.location.href = 'login.html'; return; }
+    document.getElementById('userName').textContent = user.full_name;
+    document.getElementById('userPhone').textContent = user.phone;
+    document.getElementById('vaNumber').textContent = user.virtual_account_number || 'Pending...';
+    document.getElementById('vaName').textContent = user.virtual_account_name || user.full_name;
+    document.getElementById('vaBank').textContent = user.virtual_account_bank || 'VTStack';
+    const { data: wallet } = await supabaseClient.from('wallets').select('*').eq('user_id', currentUserId).single();
+    if (wallet) {
+      document.getElementById('walletBal').textContent = "₦" + Number(wallet.balance_ngn).toLocaleString('en-NG', {minimumFractionDigits: 2});
+      document.getElementById('dataRem').textContent = wallet.remaining_data_gb + " GB / " + wallet.total_data_gb + " GB";
+    }
+    const { data: plans } = await supabaseClient.from('plans').select('*').eq('is_active', true).order('price_ngn');
+    const list = document.getElementById('plansList');
+    list.innerHTML = '';
+    if (plans) {
+      plans.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'plan';
+        div.innerHTML = `
+          <div><b>${p.name}</b><small>${p.data_gb} GB • ${p.duration_days} Days • App Data - No Network Select</small></div>
+          <div class="plan-price"><b>₦${Number(p.price_ngn).toLocaleString()}</b><br><button class="buy-btn" onclick="buyPlan('${p.id}', '${p.name}', ${p.data_gb}, ${p.price_ngn})">BUY</button></div>
+        `;
+        list.appendChild(div);
+      });
+    }
+  }
+  async function toggleData() {
+    isOn = !isOn;
+    const sw = document.getElementById('dataSwitch');
+    const knob = document.getElementById('knob');
+    const st = document.getElementById('switchStatus');
+    if (isOn) { sw.classList.add('on'); knob.textContent = 'ON'; st.textContent = "🟢 DATA ON — All Apps Working"; st.style.color = "green"; }
+    else { sw.classList.remove('on'); knob.textContent = 'OFF'; st.textContent = "🔴 DATA OFF — All Apps Stopped"; st.style.color = "red"; }
+    await supabaseClient.from('data_logs').insert([{ user_id: currentUserId, action: isOn ? 'ON' : 'OFF' }]);
+  }
+  async function buyPlan(planId, planName, dataGb, price) {
+    const msg = document.getElementById('msg');
+    const ref = 'SEBGBX-' + Date.now();
+    msg.textContent = "Creating order " + ref + "...";
+    const { error } = await supabaseClient.from('transactions').insert([{
+      user_id: currentUserId, reference: ref, type: 'data_purchase',
+      amount_ngn: price, data_gb: dataGb, status: 'pending',
+      description: planName + ' - Waiting for VTStack payment + VPS activation'
+    }]);
+    if (error) { msg.textContent = "❌ " + error.message; return; }
+    msg.textContent = "✅ Order created! Fund your Virtual Account with ₦" + price.toLocaleString() + " - Ref: " + ref;
+    await supabaseClient.from('subscriptions').insert([{
+      user_id: currentUserId, plan_id: planId, plan_name: planName,
+      data_gb: dataGb, price_paid: price, status: 'pending'
+    }]);
+  }
+  function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  loadDashboard();
+</script>
+</body>
+</html>
