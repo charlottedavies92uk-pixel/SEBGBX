@@ -13,28 +13,58 @@
   .s1{ top:10%; left:8% } .s2{ top:15%; right:10%; animation-delay:.5s } .s3{ bottom:15%; left:12%; animation-delay:1s } .s4{ bottom:20%; right:8%; animation-delay:1.5s }
   .container{ position:relative; z-index:1; background:#1a1230; width:100%; max-width:420px; border-radius:28px; padding:22px; border:3px solid #ff6ec7; box-shadow:0 0 25px #ff6ec7, 0 0 50px #a855f7; animation:cuteGlow 1.4s infinite alternate; color:white }
   @keyframes cuteGlow{ from{ box-shadow:0 0 15px #ff6ec7, 0 0 30px #a855f7 } to{ box-shadow:0 0 30px #ff9de2, 0 0 60px #c084fc } }
-  @keyframes blinkPop{ from{ opacity:.2; transform:scale(.7) rotate(-10deg) } to{ opacity:1; transform:scale(1.3) rotate(10deg) } }
   @keyframes blinkSoft{ from{ opacity:.7 } to{ opacity:1; transform:scale(1.03) } }
   .ham-btn{ position:absolute; top:14px; right:14px; width:44px; height:44px; background:linear-gradient(45deg,#ff6ec7,#a855f7); border:none; border-radius:12px; color:white; font-size:22px; cursor:pointer; box-shadow:0 0 15px #ff6ec7; animation:blinkSoft 1s infinite alternate; z-index:5 }
   .top{ text-align:center; margin-top:8px }
   .top h1{ font-size:26px; color:#ff9de2; text-shadow:0 0 15px #ff6ec7 }
   .top h1 span{ color:#00e5ff; text-shadow:0 0 15px #00e5ff }
   .top p{ font-size:12px; color:#c4b5fd; letter-spacing:3px; font-weight:700 }
-  .wallet{ background:linear-gradient(135deg,#ff6ec7,#a855f7,#00e5ff); border-radius:20px; padding:18px; margin:16px 0; text-align:center; box-shadow:0 0 20px #ff6ec7; animation:cuteGlow 1s infinite alternate; color:white }
+  .wallet{ background:linear-gradient(135deg,#ff6ec7,#a855f7,#00e5ff); border-radius:20px; padding:20px; margin:16px 0 16px; text-align:center; box-shadow:0 0 20px #ff6ec7; animation:cuteGlow 1s infinite alternate; color:white }
   .wallet small{ font-size:11px; letter-spacing:2px; font-weight:800 }
-  .wallet h2{ font-size:32px; margin:6px 0 }
+  .wallet h2{ font-size:34px; margin:8px 0 }
   .wallet p{ font-size:12px; font-weight:700 }
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px }
-  .card{ background:#0d0a1a; border:2px solid #a855f7; border-radius:16px; padding:14px; text-align:center }
-  .card b{ font-size:20px; display:block; color:#ff9de2 }
-  .card span{ font-size:11px; color:#c4b5fd }
-  .btn{ display:block; width:100%; padding:15px; border-radius:50px; border:none; font-size:15px; font-weight:800; cursor:pointer; margin-bottom:10px; text-decoration:none; text-align:center }
-  .btn-pink{ background:linear-gradient(45deg,#ff6ec7,#a855f7); color:white; box-shadow:0 0 15px #ff6ec7 }
+  .btn{ display:block; width:100%; padding:16px; border-radius:50px; border:none; font-size:15px; font-weight:800; cursor:pointer; margin-bottom:11px; text-decoration:none; text-align:center }
   .btn-dark{ background:#2a1a4a; color:#ff9de2; border:2px solid #ff6ec7 }
-  .btn-green{ background:linear-gradient(45deg,#00ff88,#00e5ff); color:#0d0a1a; box-shadow:0 0 15px #00ff88 }
   .btn-red{ background:linear-gradient(45deg,#ff2d55,#ff0000); color:white; box-shadow:0 0 15px #ff2d55 }
+  .btn-green{ background:linear-gradient(45deg,#00ff88,#00e5ff); color:#0d0a1a; box-shadow:0 0 15px #00ff88 }
   .small{ font-size:11px; color:#c4b5fd; text-align:center; line-height:1.6; margin-top:10px }
   #status{ text-align:center; font-size:12px; color:#ffea00; font-weight:700; margin-top:8px; min-height:18px }
+
+  /* 10 BLINKS */
+  @keyframes b1 { 0%,49%{opacity:1} 50%,100%{opacity:.1} }
+  @keyframes b2 { 0%,70%{opacity:1; transform:scale(1)} 71%,100%{opacity:.2; transform:scale(.9)} }
+  @keyframes b3 { 0%{opacity:.2; transform:scale(.8) rotate(-5deg)} 50%{opacity:1; transform:scale(1.25) rotate(5deg)} 100%{opacity:.2; transform:scale(.8)} }
+  @keyframes b4 { 0%,20%{opacity:1} 21%,40%{opacity:0} 41%,60%{opacity:1} 61%,100%{opacity:0} }
+  @keyframes b5 { 0%,100%{opacity:.3} 50%{opacity:1} }
+  @keyframes b6 { 0%,49%{opacity:1; transform:translateX(0)} 50%,100%{opacity:0; transform:translateX(4px)} }
+  @keyframes b7 { 0%,100%{opacity:1; transform:scale(1)} 25%{opacity:.4; transform:scale(1.4)} 50%{opacity:1} 75%{opacity:.4} }
+  @keyframes b8 { 0%{opacity:.1} 25%{opacity:.5} 50%{opacity:1} 75%{opacity:.5} 100%{opacity:.1} }
+  @keyframes b9 { 0%,80%{opacity:1} 81%,100%{opacity:.3} }
+  @keyframes b10 { 0%,10%{opacity:1} 11%,20%{opacity:0} 21%,30%{opacity:1} 31%,50%{opacity:0} 51%,70%{opacity:1} 71%,100%{opacity:0} }
+
+  /* ONE CUTE CARD - 10 COLORS BLINK, NO COLOR TAB, NO DOT */
+  @keyframes cardRainbow {
+    0%{ border-color:#ff2d95; box-shadow:0 0 18px #ff2d95; background:#2a0a1e }
+    10%{ border-color:#00ff88; box-shadow:0 0 18px #00ff88; background:#0a2a1e }
+    20%{ border-color:#00bfff; box-shadow:0 0 18px #00bfff; background:#0a1e2a }
+    30%{ border-color:#ffea00; box-shadow:0 0 18px #ffea00; background:#2a2a0a }
+    40%{ border-color:#ff00ff; box-shadow:0 0 18px #ff00ff; background:#2a0a2a }
+    50%{ border-color:#00ffff; box-shadow:0 0 18px #00ffff; background:#0a2a2a }
+    60%{ border-color:#ff8000; box-shadow:0 0 18px #ff8000; background:#2a1a0a }
+    70%{ border-color:#ffffff; box-shadow:0 0 18px #fff; background:#2a2a2a }
+    80%{ border-color:#ffcc00; box-shadow:0 0 18px #ffcc00; background:#2a240a }
+    90%{ border-color:#a855f7; box-shadow:0 0 18px #a855f7; background:#1e0a2a }
+    100%{ border-color:#ff2d95; box-shadow:0 0 18px #ff2d95; background:#2a0a1e }
+  }
+  .one-card{ border:3px solid #ff2d95; border-radius:20px; padding:16px; margin-bottom:12px; animation:cardRainbow 10s infinite linear }
+  .one-card h3{ text-align:center; font-size:14px; color:#ff9de2; margin-bottom:12px; letter-spacing:1px }
+  .one-card .btn{ margin-bottom:10px }
+  .one-card .btn:last-child{ margin-bottom:0 }
+  .btn-fund{ background:linear-gradient(45deg,#ff2d95,#ff6ec7); color:white; box-shadow:0 0 15px #ff2d95; animation:b1 .9s infinite }
+  .btn-call{ background:linear-gradient(45deg,#00bfff,#a855f7); color:white; box-shadow:0 0 15px #00bfff; animation:b3 1.8s infinite }
+  .btn-vpn{ background:linear-gradient(45deg,#ffcc00,#ff8000); color:#1a1230; box-shadow:0 0 18px #ffcc00; animation:b7 1.4s infinite }
+  .call-input{ width:100%; padding:13px; border-radius:12px; border:2px solid #a855f7; background:#1a1230; color:white; font-size:15px; margin-bottom:10px; outline:none; animation:b5 2.5s infinite }
+  .call-input::placeholder{ color:#c4b5fd }
 
   /* HAMBURGER - I NO TOUCH AM */
   .overlay{ position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:10 }
@@ -49,18 +79,6 @@
   .ham-section p{ color:#e9d5ff; font-size:12px; line-height:1.6 }
   .ham-btn-small{ width:100%; padding:12px; border-radius:14px; border:none; font-weight:800; cursor:pointer; margin-top:8px; background:linear-gradient(45deg,#ff6ec7,#a855f7); color:white; box-shadow:0 0 12px #ff6ec7 }
   .btn-power-inside{ width:100%; padding:16px; border-radius:16px; border:none; font-size:17px; font-weight:900; cursor:pointer; background:linear-gradient(45deg,#ffea00,#ff6ec7,#ff2d95); color:#1a1230; box-shadow:0 0 25px #ffea00; animation:cuteGlow .7s infinite alternate; margin-top:10px }
-
-  /* 10 BLINKS + 10 COLORS - FOR DASHBOARD MAIN */
-  @keyframes b1 { 0%,49%{opacity:1} 50%,100%{opacity:.1} }
-  @keyframes b2 { 0%,70%{opacity:1; transform:scale(1)} 71%,100%{opacity:.2; transform:scale(.9)} }
-  @keyframes b3 { 0%{opacity:.2; transform:scale(.8) rotate(-5deg)} 50%{opacity:1; transform:scale(1.25) rotate(5deg)} 100%{opacity:.2; transform:scale(.8)} }
-  @keyframes b4 { 0%,20%{opacity:1} 21%,40%{opacity:0} 41%,60%{opacity:1} 61%,100%{opacity:0} }
-  @keyframes b5 { 0%,100%{opacity:.3} 50%{opacity:1} }
-  @keyframes b6 { 0%,49%{opacity:1; transform:translateX(0)} 50%,100%{opacity:0; transform:translateX(4px)} }
-  @keyframes b7 { 0%,100%{opacity:1; transform:scale(1)} 25%{opacity:.4; transform:scale(1.4)} 50%{opacity:1} 75%{opacity:.4} }
-  @keyframes b8 { 0%{opacity:.1} 25%{opacity:.5} 50%{opacity:1} 75%{opacity:.5} 100%{opacity:.1} }
-  @keyframes b9 { 0%,80%{opacity:1} 81%,100%{opacity:.3} }
-  @keyframes b10 { 0%,10%{opacity:1} 11%,20%{opacity:0} 21%,30%{opacity:1} 31%,50%{opacity:0} 51%,70%{opacity:1} 71%,100%{opacity:0} }
   .c1{ color:#ff2d95; animation:b1 .4s infinite; text-shadow:0 0 10px #ff2d95 }
   .c2{ color:#00ff88; animation:b2 1.5s infinite; text-shadow:0 0 10px #00ff88 }
   .c3{ color:#00bfff; animation:b3 2s infinite; text-shadow:0 0 10px #00bfff }
@@ -71,27 +89,8 @@
   .c8{ color:#ffffff; animation:b8 3s infinite; text-shadow:0 0 10px #fff }
   .c9{ color:#ffcc00; animation:b9 .7s infinite; text-shadow:0 0 10px #ffcc00 }
   .c10{ color:#a855f7; animation:b10 2.8s infinite; text-shadow:0 0 10px #a855f7 }
-
-  /* DASHBOARD MAIN - MANY 10 BLINK BOXES */
-  .dash-blink{ background:#000; border:2px solid #ff6ec7; border-radius:16px; padding:12px; margin:12px 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; text-align:center }
-  .dash-blink-item{ display:flex; flex-direction:column; align-items:center; gap:4px }
-  .dash-dot{ width:18px; height:18px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 14px currentColor }
-  .dash-dot1{ background:#ff2d95; color:#ff2d95; animation:b1 .4s infinite } .dash-dot2{ background:#00ff88; color:#00ff88; animation:b2 1.5s infinite }
-  .dash-dot3{ background:#00bfff; color:#00bfff; animation:b3 2s infinite } .dash-dot4{ background:#ffea00; color:#ffea00; animation:b4 .9s infinite }
-  .dash-dot5{ background:#ff00ff; color:#ff00ff; animation:b5 2.5s infinite } .dash-dot6{ background:#00ffff; color:#00ffff; animation:b6 .2s infinite }
-  .dash-dot7{ background:#ff8000; color:#ff8000; animation:b7 1.2s infinite } .dash-dot8{ background:#fff; color:#fff; animation:b8 3s infinite }
-  .dash-dot9{ background:#ffcc00; color:#ffcc00; animation:b9 .7s infinite } .dash-dot10{ background:#a855f7; color:#a855f7; animation:b10 2.8s infinite }
-  .dash-label{ font-size:7px; color:#fff; font-weight:700 }
-
-  .dash-colors{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 }
-  .dash-color-box{ padding:13px 6px; border-radius:14px; text-align:center; font-weight:800; font-size:12px; color:white; border:2px solid #fff; text-shadow:0 0 8px #000 }
-  .dc1{ background:#ff2d95; animation:b1 .5s infinite } .dc2{ background:#00ff88; color:#000; animation:b2 1.4s infinite }
-  .dc3{ background:#00bfff; animation:b3 1.8s infinite } .dc4{ background:#ffea00; color:#000; animation:b4 .8s infinite }
-  .dc5{ background:#ff00ff; animation:b5 2.2s infinite } .dc6{ background:#00ffff; color:#000; animation:b6 .3s infinite }
-  .dc7{ background:#ff8000; animation:b7 1.1s infinite } .dc8{ background:#fff; color:#000; animation:b8 2.6s infinite }
-  .dc9{ background:#ffcc00; color:#000; animation:b9 .6s infinite } .dc10{ background:#a855f7; animation:b10 2.4s infinite }
-
-  /* 10 LED - ALSO FOR MAIN DASHBOARD */
+  .every-row{ display:flex; align-items:center; gap:8px; background:#1a1230; border-radius:12px; padding:9px 10px; margin-bottom:8px; border:1px solid #2a1a4a; font-weight:700; font-size:12px }
+  .every-row span.dot{ font-size:16px }
   .led-panel{ background:#000; border:2px solid #ff6ec7; border-radius:14px; padding:12px; display:grid; grid-template-columns:repeat(5,1fr); gap:10px }
   .led-box{ display:flex; flex-direction:column; align-items:center; gap:4px }
   .led{ width:18px; height:18px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 14px currentColor }
@@ -101,8 +100,6 @@
   .led5{ background:#ff00ff; color:#ff00ff; animation:b5 2.5s infinite } .led6{ background:#00ffff; color:#00ffff; animation:b6 .2s infinite }
   .led7{ background:#ff8000; color:#ff8000; animation:b7 1.2s infinite } .led8{ background:#fff; color:#fff; animation:b8 3s infinite }
   .led9{ background:#00ff88; color:#00ff88; animation:b9 .7s infinite } .led10{ background:#ffcc00; color:#ffcc00; animation:b10 2.8s infinite }
-  .every-row{ display:flex; align-items:center; gap:8px; background:#1a1230; border-radius:12px; padding:9px 10px; margin-bottom:8px; border:1px solid #2a1a4a; font-weight:700; font-size:12px }
-  .every-row span.dot{ font-size:16px }
   .bg-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px }
   .bg-box{ padding:14px 6px; border-radius:14px; text-align:center; font-weight:800; font-size:12px; color:white; cursor:pointer; border:2px solid #fff; text-shadow:0 0 8px #000 }
   .bg1{ background:linear-gradient(45deg,#ff2d95,#ff6ec7); animation:b1 .5s infinite }
@@ -130,61 +127,23 @@
     <div id="userPhone" style="font-size:12px;color:#c4b5fd">Loading...</div>
   </div>
 
+  <!-- BALANCE CARD ONLY -->
   <div class="wallet">
     <small>💰 WALLET BALANCE</small>
     <h2 id="walletBal">₦0.00</h2>
-    <p>600GB • App Data • VPS FREE ✨</p>
+    <p>600GB • App Data • <span id="appStatusText">APP OFF</span> ✨</p>
   </div>
 
-  <!-- DASHBOARD MAIN - 10 LED BLINK -->
-  <div class="led-panel" style="margin-bottom:12px">
-    <div class="led-box"><div class="led led1"></div><span class="led-label">POWER</span></div>
-    <div class="led-box"><div class="led led2"></div><span class="led-label">DATA</span></div>
-    <div class="led-box"><div class="led led3"></div><span class="led-label">VPS</span></div>
-    <div class="led-box"><div class="led led4"></div><span class="led-label">SUPABASE</span></div>
-    <div class="led-box"><div class="led led5"></div><span class="led-label">VTSTACK</span></div>
-    <div class="led-box"><div class="led led6"></div><span class="led-label">WALLET</span></div>
-    <div class="led-box"><div class="led led7"></div><span class="led-label">SIGNAL</span></div>
-    <div class="led-box"><div class="led led8"></div><span class="led-label">APP ON</span></div>
-    <div class="led-box"><div class="led led9"></div><span class="led-label">600GB</span></div>
-    <div class="led-box"><div class="led led10"></div><span class="led-label">ALERT</span></div>
+  <!-- ONE CUTE CARD - FUND + CALL + VPN - 10 COLORS BLINK, NO COLOR TAB, NO DOT -->
+  <div class="one-card">
+    <h3>✨ SEBGBX ACTIONS 💖</h3>
+    <a class="btn btn-fund" href="index.html">💖 FUND WALLET</a>
+    <input id="callNumber" class="call-input" type="tel" placeholder="Enter number to call e.g 0803..." />
+    <button class="btn btn-call" onclick="makeCall()">📞 MAKE A CALL — Via App Data</button>
+    <button class="btn btn-vpn" onclick="openVpnGenerator()">⚡ RECHARGE VPN GENERATOR</button>
+    <p style="font-size:11px;color:#ffcc00;text-align:center;margin-top:8px">Tap VPN, hamburger go open — tap Generate VPN inside only 💖</p>
   </div>
 
-  <!-- DASHBOARD MAIN - MANY 10 COLORS BLINK DOTS -->
-  <div class="dash-blink">
-    <div class="dash-blink-item"><div class="dash-dot dash-dot1"></div><span class="dash-label">PINK FAST</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot2"></div><span class="dash-label">GREEN SLOW</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot3"></div><span class="dash-label">BLUE PULSE</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot4"></div><span class="dash-label">YELLOW DOUBLE</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot5"></div><span class="dash-label">MAGENTA SOFT</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot6"></div><span class="dash-label">CYAN STROBE</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot7"></div><span class="dash-label">ORANGE HEART</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot8"></div><span class="dash-label">WHITE WAVE</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot9"></div><span class="dash-label">GOLD STEADY</span></div>
-    <div class="dash-blink-item"><div class="dash-dot dash-dot10"></div><span class="dash-label">PURPLE SOS</span></div>
-  </div>
-
-  <!-- DASHBOARD MAIN - MANY 10 COLOR BOXES BLINK -->
-  <div class="dash-colors">
-    <div class="dash-color-box dc1">💖 PINK BLINK</div>
-    <div class="dash-color-box dc2">💚 GREEN BLINK</div>
-    <div class="dash-color-box dc3">💙 BLUE BLINK</div>
-    <div class="dash-color-box dc4">💛 YELLOW BLINK</div>
-    <div class="dash-color-box dc5">💜 MAGENTA BLINK</div>
-    <div class="dash-color-box dc6">🩵 CYAN BLINK</div>
-    <div class="dash-color-box dc7">🧡 ORANGE BLINK</div>
-    <div class="dash-color-box dc8">🤍 WHITE BLINK</div>
-    <div class="dash-color-box dc9">✨ GOLD BLINK</div>
-    <div class="dash-color-box dc10">💜 PURPLE BLINK</div>
-  </div>
-
-  <div class="grid">
-    <div class="card"><b id="dataBal">600GB</b><span>DATA LEFT 📶</span></div>
-    <div class="card"><b id="appStatusText">APP OFF</b><span>STATUS 🔴</span></div>
-  </div>
-
-  <a class="btn btn-pink" href="index.html">💖 FUND WALLET</a>
-  <a class="btn btn-green" href="index.html">📶 BUY APP DATA</a>
   <button class="btn btn-red" id="toggleBtn" onclick="toggleApp()">🔴 TURN OFF APP</button>
   <button class="btn btn-dark" onclick="window.location.href='index.html'">⬅ BACK HOME</button>
   <button class="btn btn-dark" onclick="logout()">🚪 LOGOUT</button>
@@ -196,7 +155,6 @@
 <div class="ham-menu" id="hamMenu">
   <div class="ham-head"><h3>☰ SEBGBX MENU 💖</h3><button class="close-btn" onclick="toggleMenu(false)">✕</button></div>
 
-  <!-- HAMBURGER INSIDE - I NO TOUCH AM - SAME AS BEFORE -->
   <div class="ham-section">
     <h4>🖥️ BOOT SYSTEM ✨ — 10 LED BLINK</h4>
     <div class="led-panel">
@@ -212,7 +170,10 @@
       <div class="led-box"><div class="led led10"></div><span class="led-label">ALERT</span></div>
     </div>
     <button class="btn-power-inside" onclick="generatePower()">⚡ GENERATE POWER 💖</button>
+    <p style="text-align:center;font-size:11px;color:#ffcc00;margin-top:6px">This na the VPN GENERATOR — tap am inside here only</p>
+    <button class="btn-power-inside" style="background:linear-gradient(45deg,#00ff88,#00e5ff);box-shadow:0 0 20px #00ff88" onclick="generateVpn()">🌐 GENERATE VPN 💖</button>
     <p id="powerMsg2" style="margin-top:6px;color:#ffea00;font-weight:700;text-align:center"></p>
+    <p id="vpnMsg" style="margin-top:6px;color:#00ff88;font-weight:700;text-align:center"></p>
   </div>
 
   <div class="ham-section">
@@ -240,4 +201,42 @@
       <div class="bg-box bg4" onclick="setBg('linear-gradient(135deg,#ffea00,#ff8000,#ff2d95)')">4. SUNSET 🧡</div>
       <div class="bg-box bg5" onclick="setBg('linear-gradient(135deg,#ff00ff,#ff2d95,#a855f7)')">5. MAGENTA 💜</div>
       <div class="bg-box bg6" onclick="setBg('linear-gradient(135deg,#00ffff,#00bfff,#00ff88)')">6. CYAN LIGHT 🩵</div>
-      <div class="bg-box bg7" onclick="setBg(
+      <div class="bg-box bg7" onclick="setBg('linear-gradient(135deg,#ff8000,#ff2d95,#ffcc00)')">7. ORANGE LIGHT 🧡</div>
+      <div class="bg-box bg8" onclick="setBg('linear-gradient(135deg,#ffffff,#ffd6f5,#ff9de2)')">8. WHITE LIGHT 🤍</div>
+      <div class="bg-box bg9" onclick="setBg('linear-gradient(135deg,#ffcc00,#ffea00,#ff8000)')">9. GOLD LIGHT ✨</div>
+      <div class="bg-box bg10" onclick="setBg('#0d0a1a')">10. DARK CUTE 💜</div>
+    </div>
+    <button class="ham-btn-small" style="background:#0d0a1a;border:2px solid #ff6ec7" onclick="setBg('#0d0a1a')">⬅ BACK TO DARK</button>
+  </div>
+
+  <div class="ham-section">
+    <h4>✨ EVERYTHING 💖</h4>
+    <p>🔐 BVN Safe • VTStack Virtual Account<br>⚡ VPS FREE • 600GB Data<br>📱 App ON / OFF Control<br>💰 Wallet • Fund • Buy Data</p>
+    <button class="ham-btn-small" onclick="window.location.href='index.html'">HOME →</button>
+    <button class="ham-btn-small" style="background:#2a1a4a;border:2px solid #ff6ec7" onclick="logout()">LOGOUT</button>
+  </div>
+  <p style="text-align:center;color:#c4b5fd;font-size:11px;margin-top:10px">SEBGBX 💖 Dashboard • Cute • Blinking</p>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://wrppacsxotxnskfubfbm.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_UPw-XOhCxOwAxJcRbC-eag_BfKbD3Qc";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  function toggleMenu(open){ document.getElementById('hamMenu').classList.toggle('open', open); document.getElementById('overlay').classList.toggle('open', open); }
+  function setBg(color){ document.body.style.background = color; localStorage.setItem('sebgbx_bg', color); }
+  const savedBg = localStorage.getItem('sebgbx_bg'); if(savedBg) document.body.style.background = savedBg;
+  function generatePower(){ const msgs = ["⚡ Power Generated! 600GB ON 💖","✨ Power Boost! All Apps ON 🌸","💖 SEBGBX Power Full! Signal Strong!","🔥 POWER ON! VPS FREE Active!"]; const m = msgs[Math.floor(Math.random()*msgs.length)]; const m2 = document.getElementById('powerMsg2'); if(m2) m2.textContent = m; document.getElementById('status').textContent = m; }
+  function generateVpn(){ const code = "SEBGBX-VPN-" + Math.floor(1000 + Math.random()*9000); document.getElementById('vpnMsg').textContent = "🌐 VPN Generated! " + code + " — Recharged 💖"; document.getElementById('status').textContent = "🌐 VPN Recharged! " + code; }
+  function openVpnGenerator(){ toggleMenu(true); document.getElementById('status').textContent = "⚡ Tap GENERATE VPN inside hamburger only 💖"; }
+  function makeCall(){
+    const num = document.getElementById('callNumber').value.trim();
+    if(!num){ alert("Put number first bro 💖"); return; }
+    document.getElementById('status').textContent = "📞 Calling " + num + " through SEBGBX App Data... 💖";
+    window.location.href = "tel:" + num;
+  }
+  let appOn = false;
+  function toggleApp(){
+    appOn = !appOn;
+    const btn = document.getElementById('toggleBtn');
+    const txt = document.getElementById('appStatusText');
+    if(appOn){ btn.textContent = "🟢 TURN ON APP — APP IS ON"; btn.className = "btn btn-green"; txt.t
